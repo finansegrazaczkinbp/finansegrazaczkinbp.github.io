@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspektor Dorosłości - Edycja Premium Hardcoded</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-layer">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Niestandardowy kursor skanera -->
+    <div id="custom-scanner">
+        <div class="scanner-ring"></div>
+        <div class="scanner-dot"></div>
+        <div class="scanner-line"></div>
+    </div>
+
+    <div id="game-container" class="glass-panel">
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="gradient-text glow-text">Inspektor Dorosłości</h1>
+            <div id="stage-indicator">Poziom: <span id="current-stage-display">1</span>/<span
+                    id="total-stage-display">25</span></div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="stage-content">
+            <!-- TITLES -->
+            <h2 id="stage-title" class="stage-title-dynamic">Wczytywanie...</h2>
+
+            <div id="stages-wrapper">
+
+                <!-- INTRO -->
+                <div id="intro-section" class="stage-view active" data-title="Wprowadzenie">
+                    <div class="document theme-app text-center"
+                        style="max-width: 600px; padding: 40px; margin: 0 auto;">
+                        <h2 style="margin-bottom: 20px;" class="gradient-text">Witaj Inspektorze!</h2>
+                        <p style="margin-bottom: 15px; font-size: 1.1rem; line-height: 1.6;">Twoim zadaniem na start w
+                            dorosłość będzie rozpoznawanie zagrożeń. Zaprezentujemy Ci serię sytuacji – od podpisywania
+                            pierwszej umowy po szybkie zakupy w internecie.</p>
+                        <p style="margin-bottom: 15px; font-size: 1.1rem; line-height: 1.6;">Pamiętaj, by uważać na
+                            haczyki! Gdy wyczujesz podstęp lub niepokojący zapis, <strong>włącz swój <span
+                                    class="icon">🔍</span> Skaner AI</strong> (dolny pasek) i kliknij na podejrzany
+                            fragment tekstu, by zgłosić zagrożenie do weryfikacji.</p>
+                        <p style="margin-bottom: 30px; font-size: 1.1rem; line-height: 1.6;">Czy jesteś gotowy sprawdzić
+                            swoją czujność i zdobyć Certyfikat?</p>
+                        <button id="start-game-btn" class="btn primary-btn glow-btn"
+                            style="font-size: 1.2rem; padding: 15px 30px;">Rozpocznij Grę 🔥</button>
+                    </div>
+                </div>
+
+                <!-- STAGE 1 -->
+                <div id="stage-1" class="stage-view hidden" data-title="Pierwsza praca (Umowa Zlecenie)" data-needs="2">
+                    <div class="document theme-paper">
+                        <h3>UMOWA ZLECENIE</h3>
+                        <p>Zawarta w dniu dzisiejszym pomiędzy Zleceniodawcą a Zleceniobiorcą.</p>
+                        <p>Przedmiotem umowy jest wykonanie prac wspierających.</p>
+                        <p><strong><span class="scannable" data-id="brutto">Wynagrodzenie: 5000 zł
+                                    brutto</span></strong> płatne do 10 dnia miesiąca.</p>
+                        <p>W przypadku opóźnienia w wykonaniu zlecenia, Zleceniobiorca zapłaci karę. <span
+                                class="scannable danger" data-id="kara">Kara umowna 2000 zł</span> płatna na żądanie
+                            Zleceniodawcy.</p>
+                    </div>
+                </div>
+
+                <!-- STAGE 2 -->
+                <div id="stage-2" class="stage-view hidden" data-title="Darmowy Dzień Próbny" data-needs="1">
+                    <div class="document theme-chat">
+                        <div class="chat-header">Menadżer Kawiarni (Messenger)</div>
+                        <div class="chat-msgs">
+                            <div class="msg is-them">Hej, wpadnij jutro do nas na 8 godzin na <span
+                                    class="scannable danger" data-id="probny">bezpłatny dzień próbny</span>, zobaczymy
+                                jak ci idzie na barze.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 -->
+                <div id="stage-3" class="stage-view hidden" data-title="Kasa 'pod stołem'" data-needs="1">
+                    <div class="document theme-chat">
+                        <div class="chat-header">Rozmowa rekrutacyjna (SMS)</div>
+                        <div class="chat-msgs sms-bg">
+                            <div class="msg is-them">Mamy umowę! Na papierze wpiszemy najniższą krajową, a <span
+                                    class="scannable warning" data-id="koperta">resztę dostaniesz w kopercie</span>.
+                                Pasuje?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 4 -->
+                <div id="stage-4" class="stage-view hidden" data-title="Umowa o Dzieło zamiast Zlecenia" data-needs="1">
+                    <div class="document theme-paper">
+                        <h3><span class="scannable danger" data-id="dzielo">UMOWA O DZIEŁO</span></h3>
+                        <p>Przedmiotem umowy jest stworzenie grafik na social media na styczeń.</p>
+                        <p>Wynagrodzenie w postaci ryczałtowej płatne jednorazowo po dostarczeniu dzieła materialnego.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 5 -->
+                <div id="stage-5" class="stage-view hidden" data-title="Odpowiedzialność materialna" data-needs="1">
+                    <div class="document theme-paper">
+                        <h3>Zatrudnienie w Butiku - Aneks</h3>
+                        <p>Zgodnie z wewnątrzzakładowym regulaminem odzieżowym:</p>
+                        <p>Pracownik sklepu podczas swojej zmiany ponosi <span class="scannable danger"
+                                data-id="zbiorowa">pełną odpowiedzialność finansową</span> za kradzieże towaru ze strony
+                            klientów.</p>
+                    </div>
+                </div>
+
+                <!-- STAGE 6 -->
+                <div id="stage-6" class="stage-view hidden" data-title="Cyber-oszustwo na portalu (Phishing)"
+                    data-needs="1">
+                    <div class="document theme-chat">
+                        <div class="chat-header">Kupująca: Anna (OLX)</div>
+                        <div class="chat-msgs">
+                            <div class="msg is-me">Potwierdzam, bluza jest dostępna :)</div>
+                            <div class="msg is-them">Super! Kupiłam. Odbierz kasę z transakcji tutaj, bo zapłaciłam z
+                                góry: <br><br>👉 <span class="scannable danger"
+                                    data-id="phish-olx">inpost-szybka-paczka.com/odbior</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 7 -->
+                <div id="stage-7" class="stage-view hidden" data-title='"Błąd BLIK" na Messengerze' data-needs="1">
+                    <div class="document theme-chat">
+                        <div class="chat-header">Krzysiek (Znajomy z lo)</div>
+                        <div class="chat-msgs">
+                            <div class="msg is-them">Hej stary, wtopa! Stoję przy kasie a portfel został w aucie! 😱
+                            </div>
+                            <div class="msg is-them"><span class="scannable danger" data-id="blik">Podasz kod
+                                    BLIK</span> na 50 zł? Oddam za godzinę blikiem na tel!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 8 -->
+                <div id="stage-8" class="stage-view hidden" data-title="SMS o niedopłacie za prąd" data-needs="2">
+                    <div class="document theme-chat">
+                        <div class="chat-header">+48 500 600 700 (SMS)</div>
+                        <div class="chat-msgs sms-bg">
+                            <div class="msg is-them">PolskaGrupaEnerg: Twoja płatność za prąd jest przeterminowana o
+                                <span class="scannable danger" data-id="kwota">1,50 PLN</span>. Uniknij odłączenia
+                                obwodu opłacając link: <span class="scannable danger"
+                                    data-id="link">pge-zaplaty.net/login</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 9 -->
+                <div id="stage-9" class="stage-view hidden" data-title="Fałszywy sklep z butami (Scam)" data-needs="2">
+                    <div class="document theme-ecommerce">
+                        <div class="ecom-header">SneakerDrip.com <span>OSTATNIE -60%</span></div>
+                        <div class="progress-bar">
+                            <div class="fill" style="width:90%"></div>
+                        </div>
+                        <div class="ecom-product">Dostępne Ostatnie 3 pary! Kup Teraz!</div>
+                        <div class="ecom-footer">
+                            <h4>Kontakt ze sklepem</h4>
+                            <p>Jeśli masz problem, wypełnij wyłącznie nasz <span class="scannable warning"
+                                    data-id="formularz">Formularz Zgłoszeniowy</span></p>
+                            <p>Znak handlowy zastrzeżony. <span class="scannable warning" data-id="nip">Brak obowiązku
+                                    publikacji NIP w stopce</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 10 -->
+                <div id="stage-10" class="stage-view hidden" data-title="Inwestycja z Influencerem (Krypto)"
+                    data-needs="1">
+                    <div class="document theme-instagram">
+                        <div class="ig-card">
+                            <div class="ig-user">👤 Crypto_Mati_Official</div>
+                            <div class="ig-image crypto-bg">🚀 TO THE MOON</div>
+                            <div class="ig-caption">
+                                Wchodzimy all-in w nowy token $DOGEMOON! Projekt ma potężne partnerstwa! Jutro rano cena
+                                leci w kosmos, <span class="scannable warning" data-id="pump">gwarantowane x10
+                                    kapitału</span>! Kupujcie póki tanio, zespół! 💸💰🔥
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 11 -->
+                <div id="stage-11" class="stage-view hidden" data-title="Darmowe konto, ale..." data-needs="1">
+                    <div class="document theme-bank">
+                        <div class="bank-app">
+                            <h2>Konto ZERO Dla Młodych</h2>
+                            <ul class="bank-fees">
+                                <li>Prowadzenie Konta: 0 zł</li>
+                                <li>Wypłaty z bankomatów obcych: 0 zł</li>
+                                <li>Obsługa plastiku (Karta): <span class="scannable warning" data-id="gwiazdka">0
+                                        zł*</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 12 -->
+                <div id="stage-12" class="stage-view hidden" data-title="Karta kredytowa vs Debetowa" data-needs="1">
+                    <div class="document theme-bank">
+                        <div class="bank-app text-center">
+                            <h2>Wybierz kartę płatniczą do otwarcia Profilu Bankowego:</h2>
+                            <div class="card-options">
+                                <button class="bank-btn">Karta Debetowa Maestro V-Pay</button>
+                                <button class="bank-btn scannable danger" data-id="kredyt">Karta Kredytowa Platinum
+                                    Elite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 13 -->
+                <div id="stage-13" class="stage-view hidden" data-title="Podwójne przewalutowanie (Wakacje)"
+                    data-needs="1">
+                    <div class="document theme-terminal">
+                        <div class="pos-screen">
+                            <div>Kwota transakcji w sklepie: €45.00</div>
+                            <div>W jakiej walucie rozliczeniowej obciążyć terminal kartę z Polski?</div>
+                            <div class="pos-buttons">
+                                <button class="pos-btn">ZAPŁAĆ W EUR (Lokalnym Euro)</button>
+                                <button class="pos-btn scannable danger" data-id="dcc">ZAPŁAĆ W PLN (Złotówkach -
+                                    Dynamic Conversion)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 14 -->
+                <div id="stage-14" class="stage-view hidden" data-title="Lokata - Haczyk na kwotę" data-needs="1">
+                    <div class="document theme-ad">
+                        <div class="ad-image bg-percent">8%</div>
+                        <h3>Lokata Max Oszczędność - Gwarantowane 8% w skali roku!</h3>
+                        <p class="ad-small">Promocja startowa! <span class="scannable warning" data-id="lokata">Wpłata
+                                ograniczona do 10 000 zł, lokata zamykana po upływie 3 miesięcy</span>.</p>
+                    </div>
+                </div>
+
+                <!-- STAGE 15 -->
+                <div id="stage-15" class="stage-view hidden" data-title="Dark Patterns (Tani Internet)" data-needs="1">
+                    <div class="document theme-app">
+                        <div class="theme-app-inner">
+                            <h2>PREMIUM ZA 0 ZŁ</h2>
+                            <p>Odbierz darmowy, testowy miesiąc super-szybkiego światłowodu. Za miesiąc naliczymy 120zł
+                                opłaty z podpiętej karty.</p>
+                            <button class="promo-btn">CHCĘ PREMIUM TERAZ!</button>
+                            <div class="tiny-text"><span class="scannable warning" data-id="dark">anuluj/zamknij
+                                    okno</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 16 -->
+                <div id="stage-16" class="stage-view hidden" data-title="Ubezpieczenie elektroniki w markecie"
+                    data-needs="1">
+                    <div class="document theme-ecommerce">
+                        <div class="ecom-header">Podsumowanie Koszyka Ostateczne</div>
+                        <div class="ecom-product">Dron Nagrywający DJI Extreme</div>
+                        <div class="addon-item">
+                            <input type="checkbox" checked readonly>
+                            <span class="scannable warning" data-id="gwarancja">Rekomendowana Przedłużona Ochrona Sklepu
+                                - 800 zł (Dodano automatycznie)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 17 -->
+                <div id="stage-17" class="stage-view hidden" data-title="Drop-shippingowy zawód" data-needs="1">
+                    <div class="document theme-ecommerce">
+                        <div class="ecom-header">TanieObudowyIP.pl (Regulamin Usługi)</div>
+                        <p style="padding: 20px;">Nasza witryna stanowi agregat najlepszych dostawców komponentów z
+                            całego globu.</p>
+                        <p style="padding: 0 20px 20px 20px;"><span class="scannable warning" data-id="drop">Z uwagi na
+                                charakter wysyłkowy 'modelu pośredniczącego', czas na doręczenie do konsumenta z
+                                magazynu producenta to od 21 do 75 dni roboczych.</span></p>
+                    </div>
+                </div>
+
+                <!-- STAGE 18 -->
+                <div id="stage-18" class="stage-view hidden" data-title="Próg darmowej dostawy" data-needs="1">
+                    <div class="document theme-ecommerce">
+                        <div class="ecom-header">Koszyk dla zamówienia nr #8491</div>
+                        <div class="progress-bar">
+                            <div class="fill" style="width:85%"></div>
+                        </div>
+                        <p class="ecom-footer" style="text-align:center; font-weight:800; font-size:1.2rem;">
+                            <span class="scannable warning" data-id="prog">Dokup cokolwiek za jedyne 25 zł, aby otrzymać
+                                darmową dostawę u kuriera (Wartość usługi 14.99 zł)!</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 19 -->
+                <div id="stage-19" class="stage-view hidden" data-title="Fałszywe opinie i zegary presji"
+                    data-needs="2">
+                    <div class="document theme-ecommerce">
+                        <div class="timer">Tylko u nas: <span class="scannable warning" data-id="timer">Oferta Wygaśnie
+                                za: 04 min : 12 sek</span></div>
+                        <div class="reviews">
+                            <div class="review scannable warning" data-id="opinie1">
+                                ⭐⭐⭐⭐⭐ "Najlepszy głośnik! Bas idealny, syn zadowolony" - Marta T. (Wystawiono 14 Maja)
+                            </div>
+                            <div class="review scannable warning" data-id="opinie2">
+                                ⭐⭐⭐⭐⭐ "Produkt rewelacyjny, dostawa kurierem bez problemu!" - Krzysztof 88 (Wystawiono
+                                14 Maja)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 20 -->
+                <div id="stage-20" class="stage-view hidden" data-title="Wyprowadzka na studia (Ogłoszenie)"
+                    data-needs="2">
+                    <div class="document theme-ad">
+                        <div class="ad-image bg-room"></div>
+                        <h3>Przestronny pokój, super lokalizacja przy uczelni!</h3>
+                        <p class="ad-price"><span class="scannable warning" data-id="odstepne">Cena i odstępne za lokal:
+                                1600 zł</span> / miesiąc</p>
+                        <p class="ad-small">Dodatkowe wymogi najmu do właściciela: <span class="scannable warning"
+                                data-id="kaucja">Pobieram Kaucję Wyjściową - 2500 zł</span>.</p>
+                    </div>
+                </div>
+
+                <!-- STAGE 21 -->
+                <div id="stage-21" class="stage-view hidden" data-title="Protokół zdawczo-odbiorczy" data-needs="1">
+                    <div class="document theme-paper">
+                        <h3>PROTOKÓŁ PRZEKAZANIA LOKALU (Mieszkanie pod Najem)</h3>
+                        <p>Załącznik nr 1 do umowy miesięcznej z dnia 01.09.</p>
+                        <p>Najemca oświadcza po oględzinach mieszkania, że przyjmuje go <span class="scannable danger"
+                                data-id="protokol">w doskonałym stanie techniczno-użytkowym (bez żadnych uszkodzeń i
+                                ubytków).</span></p>
+                        <p style="border: 2px dashed red; margin:10px; padding:10px; font-weight:bold;">[W
+                            RZECZYWISTOŚCI NA PANELACH JEST OGROMNA WYPALONA DZIURA PO ŻELAZKU OD POPRZEDNIEGO LOKATORA]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 22 -->
+                <div id="stage-22" class="stage-view hidden" data-title="Przedwczesne zerwanie umowy najmu"
+                    data-needs="1">
+                    <div class="document theme-paper">
+                        <h3>Mieszkalna Umowa Najmu</h3>
+                        <p>§ 1. Oświadczające Strony ustalają, iż poniższe zobowiązania do wynajmu wejdą w życie we
+                            wrześniu.</p>
+                        <p>§ 3. Strony nawiązują wiążący najem <span class="scannable danger" data-id="okreslony">na
+                                precyzyjny Czas Określony do upłynięcia 12 Pełnych Miesięcy (Rok Szkolny)</span>.</p>
+                        <p>--- (Brak dodatkowych paragrafów wyszczególniających warunki zwolnienia przed terminem) ---
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 23 -->
+                <div id="stage-23" class="stage-view hidden" data-title="Umowa Najmu Okazjonalnego" data-needs="1">
+                    <div class="document theme-ad">
+                        <div class="ad-image bg-room"></div>
+                        <h3>Prestiżowe Studio blisko Wawelu (Uczelnia Pod Nosem)</h3>
+                        <p class="ad-small">Super sąsiedzi, darmowy Internet światłowodowy.</p>
+                        <p class="ad-small" style="font-weight:bold;">Tylko dla poważnych aplikantów. <span
+                                class="scannable warning" data-id="okazjonalny">Jedynie przez Najem Okazjonalny.
+                                Spotykamy na koszty u Rejenta (Notariusza).</span></p>
+                    </div>
+                </div>
+
+                <!-- STAGE 24 -->
+                <div id="stage-24" class="stage-view hidden" data-title="Gotówka bez pokwitowania" data-needs="1">
+                    <div class="document theme-chat">
+                        <div class="chat-header">Grzegorz (Właściciel mieszkania z Łodzi) - SMS</div>
+                        <div class="chat-msgs sms-bg">
+                            <div class="msg is-them">Witam młodzieży. Dziś jest termin 16-ego za pokój.</div>
+                            <div class="msg is-them">Słuchajcie, mam prośbę. Przynieście mi dzisiaj po południu te
+                                <span class="scannable danger" data-id="gotowka">2000 zł gotówką do ręki, włożone w
+                                    kopertę</span>.
+                                Przelewy bankowe to tylko biurokratyczne problemy ze skarbówką, nie bawmy się w to.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quiz Section (Stage 25) -->
+            <div id="quiz-section" class="hidden quiz-style" data-title="WIELKI EGZAMIN KOŃCOWY">
+                <p class="quiz-intro"><b>Wielki Egzamin Końcowy!</b> Odpowiedz na wszystkie 30 pytań, zweryfikuj swoją
+                    wiedzę i zdobądź minimum 80%, aby otrzymać Certyfikat Inspektora Dorosłości.</p>
+                <div id="quiz-container">
+                    <!-- Javascript will inject radio buttons here -->
+                </div>
+                <button id="submit-quiz" class="btn primary-btn max-w-btn glow-btn">
+                    Zatwierdź Egzamin ✨
+                </button>
+                <div id="quiz-result" class="hidden result-box"></div>
+                <button id="retry-exam-btn" class="btn danger-btn max-w-btn glow-btn hidden" style="margin-top: 15px;">
+                    Powtórz Wiedzę Od Początku 🔄
+                </button>
+            </div>
+
+            <!-- Victory Screen (Stage 26) -->
+            <div id="victory-section" class="hidden victory">
+                <div class="victory-content">
+                    <h1 class="huge-text gradient-text">🌟 EXCELLENCE! 🌟</h1>
+                    <p class="victory-desc">Dokonałeś niemożliwego! Zakończyłeś gigantyczne podyplomowe zderzenie z
+                        systemem dorosłości.</p>
+                    <p class="victory-subtext">Twoje radary na oszustwa internetowe, podejrzane umowy, "Dark Patterns"
+                        i ukryte opłaty są teraz wyostrzone do granic możliwości. Jesteś
+                        bezpieczny. Strzeż swoich oszczędności i zawsze czytaj to, co podpisujesz.</p>
+                    <button id="restart-btn" class="btn success-btn max-w-btn glow-btn" onclick="location.reload()">
+                        Rozpocznij Symulację Od Nowa 🔄
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game Controls -->
+        <footer id="game-controls">
+            <button id="prev-stage-btn" class="btn nav-btn tool-btn" disabled>
+                ⬅️ Wstecz
+            </button>
+            <button id="scanner-btn" class="btn scanner-btn tool-btn pulse-glow">
+                <span class="icon">🔍</span> Włącz Skaner AI
+            </button>
+            <button id="next-stage-btn" class="btn pass-btn tool-btn" disabled>
+                Kontynuuj ➡️
+            </button>
+        </footer>
+    </div>
+
+    <!-- HUD Modal for Reports (Przeniesiony poza game-container by uniknąć błędu pozycjonowania fixed przez backdrop-filter) -->
+    <div id="report-modal" class="modal hidden">
+        <div class="modal-content glass-modal glow-modal">
+            <div class="modal-header">
+                <span class="modal-icon bubble-anim">🚨</span>
+                <h3 class="neon-text">Skaner AI - Raport z Analizy</h3>
+            </div>
+            <div class="modal-body">
+                <p id="report-text"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="close-modal-btn" class="btn success-btn full-w btn-glow">Przyjąłem do wiadomości</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
